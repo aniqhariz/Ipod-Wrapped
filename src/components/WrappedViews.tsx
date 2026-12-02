@@ -47,9 +47,9 @@ export function WrappedViews({
   const handleExport = async () => {
     await exportWrappedPng(summary, exportFormat, exportTheme);
     setExportStatus(
-      `Kartu ${exportTheme === 'archival' ? 'Liner Notes' : 'iPod'} (${
+      `${exportTheme === 'archival' ? 'Liner Notes' : 'iPod'} card (${
         exportFormat === 'story' ? '1080x1920' : '1080x1080'
-      }) berhasil diunduh.`
+      }) downloaded.`
     );
   };
 
@@ -59,18 +59,18 @@ export function WrappedViews({
         {summary.isSample && (
           <div className="sample-banner" role="status">
             <span>SAMPLE DATA</span>
-            <span>Contoh library 2008-2012. Muat Library.xml kamu untuk data asli.</span>
+            <span>Sample library (2008-2012). Load your Library.xml for your real data.</span>
           </div>
         )}
 
-        <section className="hero-stat-card" aria-label="Ringkasan waktu dengar">
+        <section className="hero-stat-card" aria-label="Listening time summary">
           <p className="eyebrow-label">TOTAL LISTENING TIME</p>
-          <p className="hero-stat-value">{summary.totalMinutes.toLocaleString()} menit</p>
-          <p className="hero-stat-sub">Setara {summary.totalHours} jam mendengarkan musik</p>
+          <p className="hero-stat-value">{summary.totalMinutes.toLocaleString()} min</p>
+          <p className="hero-stat-sub">Equal to {summary.totalHours} hours of listening</p>
         </section>
 
         {topSong && (
-          <section className="now-playing-card" aria-label="Lagu nomor satu">
+          <section className="now-playing-card" aria-label="Number one song">
             <div className="now-playing-card__head">
               <span className="eyebrow-label">#1 TOP SONG</span>
               <button
@@ -78,7 +78,7 @@ export function WrappedViews({
                 className="inline-link-btn"
                 onClick={() => onSelectTab('songs')}
               >
-                Lihat Top 5
+                See Top 5
               </button>
             </div>
             <div className="now-playing-card__body">
@@ -105,7 +105,7 @@ export function WrappedViews({
           </section>
         )}
 
-        <section className="insights-grid" aria-label="Sorotan teratas">
+        <section className="insights-grid" aria-label="Top highlights">
           {summary.topArtists[0] && (
             <div className="insight-tile">
               <span className="insight-tile__label">#1 ARTIST</span>
@@ -167,9 +167,9 @@ export function WrappedViews({
   return (
     <div className="ipod-view ipod-view--dark" role="tabpanel" aria-labelledby="tab-export">
       <div className="export-panel">
-        <h2 className="export-panel__title">Simpan Kartu Wrapped</h2>
+        <h2 className="export-panel__title">Save Wrapped Card</h2>
 
-        <div className="segmented-group" role="group" aria-label="Pilih gaya kartu">
+        <div className="segmented-group" role="group" aria-label="Choose card style">
           <button
             type="button"
             className={`segmented-btn ${exportTheme === 'ipod' ? 'is-active' : ''}`}
@@ -188,7 +188,7 @@ export function WrappedViews({
           </button>
         </div>
 
-        <div className="segmented-group" role="group" aria-label="Pilih ukuran kartu">
+        <div className="segmented-group" role="group" aria-label="Choose card size">
           <button
             type="button"
             className={`segmented-btn ${exportFormat === 'story' ? 'is-active' : ''}`}
@@ -211,7 +211,7 @@ export function WrappedViews({
           <div className="export-preview-box">
             <img
               src={previewUrl}
-              alt="Preview kartu iPod Wrapped"
+              alt="iPod Wrapped card preview"
               width={exportFormat === 'story' ? 270 : 300}
               height={exportFormat === 'story' ? 480 : 300}
               className="export-preview-img"
@@ -221,7 +221,7 @@ export function WrappedViews({
               className="glossy-btn glossy-btn--secondary"
               onClick={() => previewDialogRef.current?.showModal()}
             >
-              Perbesar Preview
+              Expand Preview
             </button>
           </div>
         )}
@@ -239,20 +239,20 @@ export function WrappedViews({
           <div className="preview-dialog__inner">
             <div className="preview-dialog__head">
               <h3 id="preview-dialog-title" className="preview-dialog__title">
-                Preview Kartu ({exportFormat === 'story' ? '1080x1920' : '1080x1080'})
+                Card Preview ({exportFormat === 'story' ? '1080x1920' : '1080x1080'})
               </h3>
               <button
                 type="button"
                 className="header-reset-btn"
                 onClick={() => previewDialogRef.current?.close()}
               >
-                Tutup
+                Close
               </button>
             </div>
             {previewUrl && (
               <img
                 src={previewUrl}
-                alt="Preview penuh kartu iPod Wrapped"
+                alt="Full preview of iPod Wrapped card"
                 width={1080}
                 height={exportFormat === 'story' ? 1920 : 1080}
                 className="preview-dialog__img"
@@ -267,7 +267,7 @@ export function WrappedViews({
             className="glossy-btn glossy-btn--primary"
             onClick={() => void handleExport()}
           >
-            Download Kartu (PNG)
+            Download Card (PNG)
           </button>
         </div>
 
@@ -280,17 +280,17 @@ export function WrappedViews({
         <hr className="ios-divider" />
 
         <div className="library-source-box">
-          <p className="library-source-box__label">SUMBER DATA AKTIF</p>
+          <p className="library-source-box__label">ACTIVE DATA SOURCE</p>
           <p className="library-source-box__name">{summary.sourceLabel}</p>
           <p className="library-source-box__meta">
-            {summary.totalTracks.toLocaleString()} total lagu terdeteksi
+            {summary.totalTracks.toLocaleString()} total tracks detected
           </p>
           <button
             type="button"
             className="glossy-btn glossy-btn--ghost"
             onClick={onResetLibrary}
           >
-            Ganti / Muat File XML Lain
+            Load Another XML File
           </button>
         </div>
       </div>

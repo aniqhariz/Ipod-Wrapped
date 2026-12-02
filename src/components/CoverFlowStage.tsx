@@ -97,7 +97,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
   if (!current) {
     return (
       <div className="cf-empty">
-        <p>Belum ada lagu dengan play count untuk ditampilkan di Cover Flow.</p>
+        <p>No played tracks found to display in Cover Flow.</p>
       </div>
     );
   }
@@ -112,7 +112,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        aria-label="Cover Flow 3D lagu teratas. Geser kiri atau kanan untuk berpindah album."
+        aria-label="3D Cover Flow of top songs. Swipe left or right to browse albums."
       >
         <div className="cf-carousel cf-carousel--portrait" role="listbox" aria-label="Album Cover Flow">
           {items.map((track, idx) => {
@@ -144,7 +144,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
                   type="button"
                   role="option"
                   aria-selected={isCenter}
-                  aria-label={`#${idx + 1} ${track.name} oleh ${track.artist}`}
+                  aria-label={`#${idx + 1} ${track.name} by ${track.artist}`}
                   className={`cf-card ${isCenter && isFlipped ? 'is-flipped' : ''}`}
                   onClick={() => selectIndex(idx)}
                 >
@@ -159,7 +159,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
                     {artUrl ? (
                       <img
                         src={artUrl}
-                        alt={`Sampul album ${track.album} oleh ${track.artist}`}
+                        alt={`Album cover for ${track.album} by ${track.artist}`}
                         width={132}
                         height={132}
                         className="cf-cover-img"
@@ -221,7 +221,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
               type="button"
               className="cf-circle-btn"
               onClick={handlePrev}
-              aria-label="Lagu sebelumnya"
+              aria-label="Previous song"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <path d="M15.5 5.5 9 12l6.5 6.5V5.5zM7 6h2v12H7V6z" />
@@ -231,7 +231,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
               type="button"
               className="cf-circle-btn"
               onClick={handleNext}
-              aria-label="Lagu berikutnya"
+              aria-label="Next song"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <path d="M8.5 5.5 15 12l-6.5 6.5V5.5zM15 6h2v12h-2V6z" />
@@ -243,7 +243,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
             type="button"
             className={`cf-circle-btn ${isFlipped ? 'is-active' : ''}`}
             onClick={() => setIsFlipped((prev) => !prev)}
-            aria-label={isFlipped ? 'Tutup detail lagu' : 'Lihat detail lagu (i)'}
+            aria-label={isFlipped ? 'Close song details' : 'View song details (i)'}
             aria-pressed={isFlipped}
           >
             <span className="cf-info-glyph" aria-hidden="true">i</span>
@@ -252,7 +252,7 @@ export function CoverFlowStage({ tracks }: CoverFlowStageProps) {
       </div>
 
       {/* Synced Classic iPod Tracklist underneath in Portrait */}
-      <ol className="ios-tracklist" aria-label="Daftar 5 lagu teratas">
+      <ol className="ios-tracklist" aria-label="Top 5 songs list">
         {items.map((track, idx) => (
           <li
             key={track.id}

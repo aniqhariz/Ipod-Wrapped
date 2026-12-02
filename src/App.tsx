@@ -35,7 +35,7 @@ export function App() {
       const message =
         err instanceof Error
           ? err.message
-          : 'Gagal memproses file XML. Pastikan file valid.';
+          : 'Failed to parse XML file. Make sure it is a valid iTunes XML file.';
       setAppState({ status: 'error', message });
     }
   };
@@ -48,7 +48,7 @@ export function App() {
     } catch {
       setAppState({
         status: 'error',
-        message: 'Gagal membaca file dari perangkat. Coba pilih ulang file XML-nya.',
+        message: 'Failed to read file from your device. Try selecting the XML file again.',
       });
     }
   };
@@ -94,7 +94,7 @@ export function App() {
             <div>
               <h1 className="brand-title">iPod Wrapped</h1>
               <p className="brand-subtitle">
-                Rekap musik iPod dari library iTunes kamu
+                iPod music recap from your iTunes library
               </p>
             </div>
           </div>
@@ -104,37 +104,37 @@ export function App() {
               className="header-reset-btn"
               onClick={handleReset}
             >
-              Ganti Library
+              Change Library
             </button>
           )}
         </div>
       </header>
 
       <main className="studio-main">
-        <section className="guide-column" aria-label="Panduan dan kontrol cepat">
+        <section className="guide-column" aria-label="Guide and quick controls">
           {appState.status !== 'ready' ? (
             <div className="guide-card">
-              <h2 className="guide-card__title">Cara Ambil Data dari iTunes</h2>
+              <h2 className="guide-card__title">How to Export Your iTunes Data</h2>
               <ol className="guide-steps">
                 <li>
-                  <strong>Sync iPod</strong> ke iTunes di Windows supaya play count terbaru ikut tersimpan.
+                  <strong>Sync your iPod</strong> with iTunes on your computer so your latest play counts are saved.
                 </li>
                 <li>
-                  Di iTunes, buka menu <code>File → Library → Export Library...</code> lalu simpan sebagai <code>Library.xml</code>.
+                  In iTunes, open <code>File → Library → Export Library...</code> and save it as <code>Library.xml</code>.
                 </li>
                 <li>
-                  Pilih atau tarik file <code>Library.xml</code> (atau <code>iTunes Music Library.xml</code>) ke layar iPod di samping.
+                  Select or drag your <code>Library.xml</code> (or <code>iTunes Music Library.xml</code>) file onto the iPod screen.
                 </li>
               </ol>
               <p className="privacy-note">
-                100% diproses lokal di browser kamu. File musik dan data library tidak pernah diunggah ke server mana pun.
+                100% processed locally in your browser. Your music files and library data are never uploaded to any server.
               </p>
             </div>
           ) : (
             <div className="guide-card">
-              <h2 className="guide-card__title">Navigasi Cepat</h2>
+              <h2 className="guide-card__title">Quick Navigation</h2>
               <p className="guide-card__sub">
-                Sumber: <strong>{appState.summary.sourceLabel}</strong>
+                Source: <strong>{appState.summary.sourceLabel}</strong>
               </p>
               <div className="chapter-list">
                 {(Object.keys(TAB_TITLES) as WrappedTab[]).map((tab) => (
@@ -161,7 +161,7 @@ export function App() {
           )}
         </section>
 
-        <section className="device-column" aria-label="Layar interaktif iPod">
+        <section className="device-column" aria-label="Interactive iPod screen">
           <IpodDevice
             title={deviceTitle}
             activeTab={appState.status === 'ready' ? activeTab : null}
@@ -191,9 +191,9 @@ export function App() {
                     <line x1="17" y1="34" x2="31" y2="34" />
                   </svg>
                 </div>
-                <h2 className="drop-stage__title">Muat iTunes Library.xml</h2>
+                <h2 className="drop-stage__title">Load iTunes Library.xml</h2>
                 <p className="drop-stage__desc">
-                  Tarik file XML ke sini atau pilih dari komputer kamu untuk melihat Wrapped.
+                  Drag your XML file here or choose from your computer to view your Wrapped.
                 </p>
 
                 <input
@@ -205,7 +205,7 @@ export function App() {
                   onChange={handleFileInputChange}
                 />
                 <label htmlFor="itunes-xml-input" className="glossy-btn glossy-btn--primary">
-                  Pilih File Library.xml
+                  Choose Library.xml
                 </label>
 
                 <button
@@ -213,22 +213,22 @@ export function App() {
                   className="glossy-btn glossy-btn--secondary"
                   onClick={handleLoadSample}
                 >
-                  Coba Sample Library
+                  Try Sample Library
                 </button>
               </div>
             )}
 
             {appState.status === 'loading' && (
               <div className="ipod-view ipod-view--dark state-stage" role="status">
-                <p className="state-stage__title">Membaca Library...</p>
+                <p className="state-stage__title">Reading Library...</p>
                 <p className="state-stage__desc">{appState.fileName}</p>
-                <progress className="ios-progress" aria-label="Memproses file XML" />
+                <progress className="ios-progress" aria-label="Processing XML file" />
               </div>
             )}
 
             {appState.status === 'error' && (
               <div className="ipod-view ipod-view--dark state-stage" role="alert">
-                <p className="state-stage__title">File Tidak Dapat Dibaca</p>
+                <p className="state-stage__title">Unable to Read File</p>
                 <p className="state-stage__desc">{appState.message}</p>
                 <div className="state-stage__actions">
                   <button
@@ -236,14 +236,14 @@ export function App() {
                     className="glossy-btn glossy-btn--primary"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    Pilih File Lain
+                    Choose Another File
                   </button>
                   <button
                     type="button"
                     className="glossy-btn glossy-btn--secondary"
                     onClick={handleLoadSample}
                   >
-                    Coba Sample Library
+                    Try Sample Library
                   </button>
                 </div>
                 <input
@@ -269,7 +269,7 @@ export function App() {
       </main>
 
       <footer className="studio-footer">
-        <p>iPod Wrapped: diproses lokal di browser untuk iPod &amp; iTunes XML.</p>
+        <p>iPod Wrapped: processed locally in your browser for iPod &amp; iTunes XML.</p>
       </footer>
     </div>
   );

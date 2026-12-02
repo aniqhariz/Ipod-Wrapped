@@ -79,7 +79,7 @@ export function IpodDevice({
   return (
     <div
       className={`ipod-chassis ${isLandscape ? 'ipod-chassis--landscape' : ''}`}
-      aria-label={`Perangkat iPod mode ${isLandscape ? 'landscape' : 'portrait'}`}
+      aria-label={`iPod device in ${isLandscape ? 'landscape' : 'portrait'} mode`}
     >
       <div className={`ipod-bezel ${isLandscape ? 'ipod-bezel--landscape' : ''}`}>
         {/* Top ambient sensor dot (left side in landscape) */}
@@ -121,7 +121,7 @@ export function IpodDevice({
 
           {/* Classic iOS Bottom Tab Bar (hidden in full-screen landscape Cover Flow) */}
           {!isLandscape && activeTab && onSelectTab && (
-            <div className="ios-tabbar" role="tablist" aria-label="Navigasi iPod Wrapped">
+            <div className="ios-tabbar" role="tablist" aria-label="iPod Wrapped navigation">
               {TABS.map((tab, idx) => {
                 const isSelected = activeTab === tab.id;
                 return (
@@ -151,7 +151,7 @@ export function IpodDevice({
             type="button"
             className="ipod-home-btn"
             onClick={onHomePress}
-            aria-label="Tombol Home iPod: kembali ke ringkasan"
+            aria-label="iPod Home button: return to overview"
           >
             <span className="ipod-home-square" aria-hidden="true" />
           </button>

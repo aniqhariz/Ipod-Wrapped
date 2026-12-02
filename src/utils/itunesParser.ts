@@ -56,14 +56,14 @@ export function parseItunesXml(
   const parserError = doc.querySelector('parsererror');
   if (parserError) {
     throw new Error(
-      'File tidak bisa dibaca sebagai XML yang valid. Pastikan file berasal dari iTunes (File → Library → Export Library...).'
+      'Could not read file as valid XML. Make sure it comes from iTunes (File → Library → Export Library...).'
     );
   }
 
   const plist = doc.querySelector('plist');
   if (!plist) {
     throw new Error(
-      'Format plist iTunes tidak ditemukan. Pastikan kamu memilih iTunes Music Library.xml atau Library.xml.'
+      'iTunes plist format not found. Make sure you selected iTunes Music Library.xml or Library.xml.'
     );
   }
 
@@ -71,7 +71,7 @@ export function parseItunesXml(
     (el) => el.tagName.toLowerCase() === 'dict'
   );
   if (!rootDict) {
-    throw new Error('Struktur root <dict> pada XML iTunes tidak ditemukan.');
+    throw new Error('Root <dict> structure not found in this iTunes XML.');
   }
 
   // Extract only top-level keys we need to stay fast on large libraries
@@ -91,7 +91,7 @@ export function parseItunesXml(
   }
 
   if (!tracksDictEl) {
-    throw new Error('Bagian <key>Tracks</key> tidak ditemukan di file XML ini.');
+    throw new Error('<key>Tracks</key> section not found in this XML file.');
   }
 
   const tracks: ParsedTrack[] = [];
@@ -175,7 +175,7 @@ export function parseItunesXml(
   }
 
   if (tracks.length === 0) {
-    throw new Error('Tidak ada lagu musik yang ditemukan di dalam library XML ini.');
+    throw new Error('No music tracks were found in this XML library.');
   }
 
   return buildWrappedSummary(tracks, sourceLabel, isSample, libraryPersistentId);

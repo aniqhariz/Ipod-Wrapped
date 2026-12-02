@@ -254,7 +254,7 @@ function renderIpodCard(
   ctx.fillStyle = '#ffffff';
   ctx.font = `800 ${format === 'story' ? 58 : 46}px "Helvetica Neue", Arial, sans-serif`;
   ctx.fillText(
-    `${summary.totalMinutes.toLocaleString()} menit`,
+    `${summary.totalMinutes.toLocaleString()} min`,
     width / 2,
     y + (format === 'story' ? 104 : 78)
   );
@@ -406,7 +406,7 @@ function renderArchivalCard(
 
   ctx.fillStyle = '#18181b';
   ctx.font = '800 64px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(`${summary.totalMinutes.toLocaleString()} menit`, innerX, y);
+  ctx.fillText(`${summary.totalMinutes.toLocaleString()} min`, innerX, y);
   y += 62;
 
   ctx.strokeStyle = '#d4d0c7';
