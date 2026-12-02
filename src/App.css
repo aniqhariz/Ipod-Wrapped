@@ -1,0 +1,1630 @@
+.studio-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 0%, #1c2433 0%, #101319 58%);
+}
+
+.studio-header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(16, 19, 25, 0.9);
+}
+
+.studio-header__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark__badge {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: #0b0e14;
+  background: linear-gradient(145deg, #f3f5f8 0%, #9aa2b0 100%);
+  border: 1px solid #ffffff;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.header-reset-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #3c4659;
+  background: #1e2430;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.header-reset-btn:hover {
+  background: #293142;
+}
+
+.header-reset-btn:active {
+  transform: translateY(1px);
+}
+
+/* Main two-column layout on desktop, stacked on mobile */
+.studio-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.guide-column {
+  min-width: 0;
+}
+
+.guide-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.guide-card__title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.guide-card__sub {
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.guide-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #dbe2ed;
+}
+
+.guide-steps code {
+  background: #0d1017;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #2a3140;
+  font-size: 0.82rem;
+  color: #93c5fd;
+}
+
+.privacy-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chapter-btn {
+  min-height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid #2b3344;
+  background: #12161f;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chapter-btn:hover {
+  background: #1c2230;
+}
+
+.chapter-btn.is-active {
+  background: linear-gradient(180deg, #3590ff 0%, #1668d4 100%);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.quick-export-box {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* iPod Touch 2G Hardware Frame */
+.device-column {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ipod-chassis {
+  width: 100%;
+  max-width: 390px;
+  padding: 6px;
+  border-radius: 44px;
+  background: linear-gradient(
+    135deg,
+    var(--chrome-light) 0%,
+    var(--chrome-mid) 45%,
+    var(--chrome-dark) 75%,
+    var(--chrome-light) 100%
+  );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.ipod-bezel {
+  background: linear-gradient(180deg, #13151b 0%, var(--bezel-black) 20%, #050608 100%);
+  border-radius: 39px;
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #272b36;
+}
+
+.ipod-top-sensor {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3344, #090b0f);
+  border: 1px solid #1f2430;
+  margin-bottom: 14px;
+}
+
+.ipod-screen {
+  width: 100%;
+  height: 540px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #12161f;
+  border: 2px solid #202531;
+}
+
+/* Classic iOS Status Bar */
+.ios-statusbar {
+  height: 22px;
+  padding: 0 8px;
+  background: linear-gradient(180deg, #2b303a 0%, #14171d 100%);
+  color: #f3f5f8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ios-statusbar__battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.ios-battery-body {
+  width: 18px;
+  height: 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 2px;
+  padding: 1px;
+  display: flex;
+}
+
+.ios-battery-fill {
+  width: 85%;
+  height: 100%;
+  background: #4ade80;
+  border-radius: 1px;
+}
+
+.ios-battery-tip {
+  width: 2px;
+  height: 4px;
+  background: #d1d5db;
+  border-radius: 0 1px 1px 0;
+}
+
+/* Classic iOS Glossy Navigation Bar */
+.ios-navbar {
+  height: 44px;
+  padding: 0 12px;
+  background: linear-gradient(
+    180deg,
+    #4c5667 0%,
+    #2b323f 49%,
+    #1d222c 50%,
+    #141820 100%
+  );
+  border-top: 1px solid #6b768a;
+  border-bottom: 1px solid #090b0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-navbar__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.ipod-screen-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ipod-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ipod-view--dark {
+  background: linear-gradient(180deg, #161b26 0%, #0e1118 100%);
+  color: #f3f5f8;
+}
+
+.ipod-view--light {
+  background: #eef1f5;
+  color: #111827;
+  padding: 0;
+}
+
+/* Classic iOS Tab Bar */
+.ios-tabbar {
+  height: 52px;
+  background: linear-gradient(180deg, #2d333f 0%, #11141a 48%, #090b0f 100%);
+  border-top: 1px solid #404859;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex-shrink: 0;
+}
+
+.ios-tabbar__btn {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #b4bdcc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+
+.ios-tabbar__btn:hover {
+  color: #ffffff;
+}
+
+.ios-tabbar__btn.is-selected {
+  background: rgba(255, 255, 255, 0.12);
+  color: #60a5fa;
+  border-top: 2px solid #60a5fa;
+}
+
+/* Physical Home Button */
+.ipod-home-wrap {
+  margin-top: 16px;
+}
+
+.ipod-home-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #2b303c;
+  background: radial-gradient(circle at 50% 25%, #1c2029, #08090c);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.ipod-home-btn:hover {
+  border-color: #4b5568;
+}
+
+.ipod-home-btn:active {
+  transform: scale(0.96);
+}
+
+.ipod-home-square {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.8px solid #8e96a6;
+}
+
+/* Drop / Empty / Loading / Error Stages */
+.drop-stage,
+.state-stage {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.drop-stage.is-dragging {
+  outline: 2px dashed #60a5fa;
+  outline-offset: -8px;
+  background: #172236;
+}
+
+.drop-stage__icon {
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+
+.drop-stage__title,
+.state-stage__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.drop-stage__desc,
+.state-stage__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 260px;
+}
+
+.state-stage__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 8px;
+}
+
+.ios-progress {
+  width: 80%;
+  height: 10px;
+  accent-color: var(--accent-aqua);
+}
+
+/* Glossy Classic iOS Buttons */
+.glossy-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.glossy-btn:hover {
+  filter: brightness(1.08);
+}
+
+.glossy-btn:active {
+  transform: translateY(1px);
+}
+
+.glossy-btn--primary {
+  background: linear-gradient(180deg, #52a2ff 0%, #2277e6 50%, #1662c8 100%);
+  border-color: #7ab8ff;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.glossy-btn--secondary {
+  background: linear-gradient(180deg, #3c4557 0%, #242a36 50%, #1a1f28 100%);
+  border-color: #535e73;
+  color: #f3f5f8;
+}
+
+.glossy-btn--ghost {
+  background: transparent;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+/* Overview View */
+.sample-banner {
+  background: #1d2c44;
+  border: 1px solid #3b639e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: #dbeafe;
+}
+
+.sample-banner > span:first-child {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #93c5fd;
+}
+
+.hero-stat-card {
+  background: linear-gradient(180deg, #212a3a 0%, #151b26 100%);
+  border: 1px solid #323e54;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.eyebrow-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+}
+
+.hero-stat-value {
+  margin: 4px 0 2px;
+  font-size: 1.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.hero-stat-sub {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.stat-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.stat-pill {
+  background: #0e131c;
+  border: 1px solid #263042;
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-pill__num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.stat-pill__lbl {
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+/* Now Playing Card */
+.now-playing-card {
+  background: #171d29;
+  border: 1px solid #2d384c;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.now-playing-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.inline-link-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #3b4b66;
+  background: #222b3d;
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.now-playing-card__body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.now-playing-card__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-album {
+  margin: 1px 0 8px;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.scrubber-time {
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+}
+
+.scrubber-track {
+  flex: 1;
+  height: 4px;
+  background: #2d3748;
+  border-radius: 2px;
+  position: relative;
+}
+
+.scrubber-fill {
+  width: 68%;
+  height: 100%;
+  background: var(--accent-aqua);
+  border-radius: 2px;
+}
+
+.scrubber-knob {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  top: 50%;
+  left: 68%;
+  transform: translate(-50%, -50%);
+}
+
+.play-count-badge {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.insight-tile {
+  background: #141923;
+  border: 1px solid #283142;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.insight-tile__label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+}
+
+.insight-tile__title {
+  font-size: 0.8rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.insight-tile__sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Album Sleeve */
+.album-sleeve {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.album-sleeve--sm {
+  width: 44px;
+  height: 44px;
+}
+
+.album-sleeve--md {
+  width: 72px;
+  height: 72px;
+}
+
+.album-sleeve--lg {
+  width: 96px;
+  height: 96px;
+}
+
+.album-sleeve__groove {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.album-sleeve__monogram {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  z-index: 1;
+}
+
+.album-sleeve__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-sleeve__gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+/* Cover Flow + Classic iOS Tracklist */
+.coverflow-stage {
+  background: linear-gradient(180deg, #0b0d12 0%, #1b2230 100%);
+  padding: 12px 10px 10px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.coverflow-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+}
+
+.coverflow-item {
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 2px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.coverflow-item.is-selected {
+  opacity: 1;
+  border-color: #60a5fa;
+  transform: scale(1.04);
+}
+
+.coverflow-rank {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.coverflow-caption {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.coverflow-caption__title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coverflow-caption__sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.ios-tracklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #ffffff;
+}
+
+.ios-tracklist__row {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ios-tracklist__row.is-active {
+  background: #dbeafe;
+}
+
+.ios-tracklist__btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.ios-tracklist__num {
+  width: 22px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.ios-tracklist__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ios-tracklist__name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-tracklist__artist {
+  font-size: 0.72rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-tracklist__count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ios-tracklist__count strong {
+  font-size: 0.85rem;
+  color: #1e40af;
+}
+
+.ios-tracklist__count small {
+  font-size: 0.65rem;
+  color: #475569;
+}
+
+/* Artists & Genres View */
+.ios-section-group {
+  padding: 12px;
+}
+
+.ios-group-header {
+  margin: 0 0 8px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #334155;
+}
+
+.ios-grouped-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ios-grouped-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ios-grouped-item:last-child {
+  border-bottom: 0;
+}
+
+.artist-row__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.artist-row__plays {
+  font-variant-numeric: tabular-nums;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+.artist-bar-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+}
+
+.artist-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2d8cff, #1d4ed8);
+  border-radius: 3px;
+}
+
+.artist-row__meta {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.genre-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.genre-row__name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.genre-row__pct {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #1d4ed8;
+}
+
+/* Export View */
+.export-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.export-panel__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.export-panel__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.segmented-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #0d1118;
+  border: 1px solid #2b3446;
+}
+
+.segmented-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.segmented-btn.is-active {
+  background: linear-gradient(180deg, #4b9bff 0%, #1b74e4 100%);
+  color: #ffffff;
+}
+
+.export-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0b0e14;
+  border: 1px solid #283142;
+}
+
+.export-preview-img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.preview-dialog {
+  padding: 0;
+  border: 1px solid #3c4659;
+  border-radius: 14px;
+  background: #12161f;
+  color: #f3f5f8;
+  max-width: min(92vw, 560px);
+  max-height: 90dvh;
+}
+
+.preview-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.preview-dialog__inner {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preview-dialog__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.preview-dialog__img {
+  width: 100%;
+  height: auto;
+  max-height: 74dvh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-status {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #143326;
+  border: 1px solid #22664a;
+  color: #bbf7d0;
+  font-size: 0.8rem;
+}
+
+.ios-divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #283142;
+  margin: 4px 0;
+}
+
+.library-source-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.library-source-box__label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+}
+
+.library-source-box__name {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.library-source-box__meta {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.studio-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.studio-footer p {
+  margin: 0;
+}
+
+/* Status bar Wi-Fi icon */
+.ios-statusbar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ios-wifi-icon {
+  opacity: 0.92;
+}
+
+/* Landscape iPod Touch 2G Hardware Frame */
+.ipod-chassis--landscape {
+  max-width: 650px;
+}
+
+.ipod-bezel--landscape {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 16px;
+}
+
+.ipod-bezel--landscape .ipod-top-sensor {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.ipod-screen--landscape {
+  flex: 1;
+  min-width: 0;
+  height: 340px;
+}
+
+.ipod-bezel--landscape .ipod-home-wrap {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* Portrait 3D Cover Flow + Synced Tracklist */
+.ipod-view--coverflow-portrait {
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+}
+
+.cf-portrait-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-stage--portrait {
+  background: radial-gradient(circle at 50% 34%, #181b24 0%, #06070a 65%, #000000 100%);
+  color: #ffffff;
+  padding: 12px 10px 8px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.cf-stage--portrait:active {
+  cursor: grabbing;
+}
+
+.cf-carousel--portrait {
+  min-height: 164px;
+}
+
+.cf-slot--portrait {
+  width: 132px;
+  height: 132px;
+}
+
+.cf-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-reflection--portrait {
+  height: 46px;
+}
+
+/* Full-screen 3D Cover Flow Stage */
+.ipod-view--coverflow {
+  padding: 0;
+  background: radial-gradient(circle at 50% 35%, #16181f 0%, #050507 65%, #000000 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cf-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  outline: none;
+}
+
+.cf-stage:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: -4px;
+}
+
+.cf-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.cf-carousel {
+  position: relative;
+  flex: 1;
+  min-height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.cf-slot {
+  position: absolute;
+  width: 156px;
+  height: 156px;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.cf-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.cf-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+.cf-card__front {
+  padding: 12px;
+  text-align: center;
+}
+
+.cf-vinyl-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.cf-rank-tag {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #e2e8f0;
+  z-index: 2;
+}
+
+.cf-monogram {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  z-index: 1;
+}
+
+.cf-cover-album {
+  margin-top: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 1;
+}
+
+.cf-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, transparent 46%);
+  pointer-events: none;
+}
+
+/* Back of flipped album card */
+.cf-card__back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #1b2230 0%, #0e121a 100%);
+  padding: 12px;
+  gap: 5px;
+  text-align: center;
+}
+
+.cf-back-rank {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #60a5fa;
+}
+
+.cf-back-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cf-back-artist {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-back-stats {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.cf-back-purchased {
+  margin-top: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1d3557;
+  color: #93c5fd;
+  border: 1px solid #3b82f6;
+}
+
+/* Glossy black floor reflection */
+.cf-reflection {
+  position: absolute;
+  top: 102%;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  border-radius: 4px;
+  transform: scaleY(-1);
+  opacity: 0.28;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Centered Caption */
+.cf-caption {
+  position: relative;
+  z-index: 30;
+  text-align: center;
+  margin-top: 4px;
+  padding: 0 48px;
+}
+
+.cf-caption__artist {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-caption__title {
+  margin: 1px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Controls */
+.cf-controls {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.cf-controls__left,
+.cf-controls__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cf-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.cf-circle-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.cf-circle-btn.is-active {
+  background: #2d8cff;
+  border-color: #93c5fd;
+}
+
+.cf-info-glyph {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cf-pill-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cf-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Tablet & Mobile Reflow (R-03) */
+@media (max-width: 960px) {
+  .studio-main {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 28px;
+    gap: 20px;
+  }
+
+  .device-column {
+    order: -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .ipod-chassis {
+    max-width: 372px;
+  }
+
+  .ipod-chassis--landscape {
+    max-width: 100%;
+  }
+
+  .ipod-screen {
+    height: 500px;
+  }
+
+  .ipod-screen--landscape {
+    height: 310px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ipod-bezel--landscape {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+
+  .ipod-bezel--landscape .ipod-top-sensor {
+    display: none;
+  }
+
+  .ipod-bezel--landscape .ipod-home-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cf-slot {
+    width: 126px;
+    height: 126px;
+  }
+
+  .cf-caption {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .studio-header__inner {
+    padding: 12px 14px;
+  }
+
+  .ipod-chassis {
+    border-radius: 32px;
+    padding: 4px;
+  }
+
+  .ipod-bezel {
+    border-radius: 28px;
+    padding: 14px 10px 14px;
+  }
+
+  .ipod-screen {
+    height: 470px;
+  }
+
+  .ipod-screen--landscape {
+    height: 290px;
+  }
+}
